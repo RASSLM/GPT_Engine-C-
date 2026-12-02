@@ -1,0 +1,22 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "x64\\Debug\\separator.h.obj",
+            "outputs": [
+                "D:\\Berdy_Interface\\GPT_Engine\\GPT_Engine\\x64\\Debug\\vc145.pdb",
+                "x64\\Debug\\",
+                "D:\\Berdy_Interface\\GPT_Engine\\GPT_Engine\\x64\\Debug\\separator.h.ifc"
+            ],
+            "provides": [
+                {
+                    "logical-name": "separator.h",
+                    "source-path": "d:\\berdy_interface\\gpt_engine\\gpt_engine\\separator.h",
+                    "lookup-method": "absolute"
+                }
+            ],
+            "requires": []
+        }
+    ]
+}
