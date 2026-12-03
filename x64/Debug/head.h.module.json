@@ -1,0 +1,22 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "x64\\Debug\\head.h.obj",
+            "outputs": [
+                "D:\\Berdy_Interface\\GPT_Engine\\GPT_Engine\\x64\\Debug\\vc145.pdb",
+                "x64\\Debug\\",
+                "D:\\Berdy_Interface\\GPT_Engine\\GPT_Engine\\x64\\Debug\\head.h.ifc"
+            ],
+            "provides": [
+                {
+                    "logical-name": "head.h",
+                    "source-path": "d:\\berdy_interface\\gpt_engine\\gpt_engine\\head.h",
+                    "lookup-method": "absolute"
+                }
+            ],
+            "requires": []
+        }
+    ]
+}

@@ -128,9 +128,21 @@
             "d:\\program files\\vs2026\\vc\\tools\\msvc\\14.51.36231\\include\\clocale",
             "d:\\program files\\wsdk\\include\\10.0.26100.0\\ucrt\\locale.h",
             "d:\\program files\\vs2026\\vc\\tools\\msvc\\14.51.36231\\include\\ostream",
-            "d:\\berdy_interface\\gpt_engine\\gpt_engine\\separator.h",
+            "d:\\program files\\vs2026\\vc\\tools\\msvc\\14.51.36231\\include\\string",
             "d:\\program files\\vs2026\\vc\\tools\\msvc\\14.51.36231\\include\\vector",
-            "d:\\program files\\vs2026\\vc\\tools\\msvc\\14.51.36231\\include\\__msvc_bit_utils.hpp"
+            "d:\\program files\\vs2026\\vc\\tools\\msvc\\14.51.36231\\include\\__msvc_bit_utils.hpp",
+            "d:\\berdy_interface\\gpt_engine\\gpt_engine\\separator.h",
+            "d:\\berdy_interface\\gpt_engine\\gpt_engine\\cpp-tiktoken\\encoding.h",
+            "d:\\berdy_interface\\gpt_engine\\gpt_engine\\cpp-tiktoken\\byte_pair_encoding.h",
+            "d:\\berdy_interface\\gpt_engine\\gpt_engine\\cpp-tiktoken\\encoding_utils.h",
+            "d:\\program files\\vs2026\\vc\\tools\\msvc\\14.51.36231\\include\\functional",
+            "d:\\program files\\vs2026\\vc\\tools\\msvc\\14.51.36231\\include\\unordered_map",
+            "d:\\program files\\vs2026\\vc\\tools\\msvc\\14.51.36231\\include\\xhash",
+            "d:\\program files\\vs2026\\vc\\tools\\msvc\\14.51.36231\\include\\list",
+            "d:\\program files\\vs2026\\vc\\tools\\msvc\\14.51.36231\\include\\xbit_ops.h",
+            "d:\\program files\\vs2026\\vc\\tools\\msvc\\14.51.36231\\include\\xnode_handle.h",
+            "d:\\program files\\vs2026\\vc\\tools\\msvc\\14.51.36231\\include\\unordered_set",
+            "d:\\berdy_interface\\gpt_engine\\gpt_engine\\cpp-tiktoken\\modelparams.h"
         ],
         "ImportedModules": [],
         "ImportedHeaderUnits": []

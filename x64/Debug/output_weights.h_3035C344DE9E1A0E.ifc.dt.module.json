@@ -1,0 +1,22 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "x64\\Debug\\output_weights.obj",
+            "outputs": [
+                "x64\\Debug\\output_weights.h_3035C344DE9E1A0E.ifc.dt.module.json",
+                "x64\\Debug\\output_weights.h_3035C344DE9E1A0E.ifc.dt.d.json",
+                "x64\\Debug\\output_weights.h.ifc"
+            ],
+            "provides": [
+                {
+                    "logical-name": "D:\\Berdy_Interface\\GPT_Engine\\GPT_Engine\\output_weights.h",
+                    "source-path": "d:\\berdy_interface\\gpt_engine\\gpt_engine\\output_weights.h",
+                    "lookup-method": "absolute"
+                }
+            ],
+            "requires": []
+        }
+    ]
+}

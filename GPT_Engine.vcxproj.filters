@@ -13,15 +13,21 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="tokenizers">
+      <UniqueIdentifier>{acff7c84-539a-4976-bb6c-c78fea5275c8}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="GPT_Engine.cpp">
+    <ClCompile Include="main.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="separator.h">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="head.cpp">
+    <ClCompile Include="head.h">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="multi_head_self_attention.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

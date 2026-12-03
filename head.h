@@ -1,4 +1,5 @@
 
+#pragma once
 
 #include <iostream>
 #include <vector>
@@ -7,157 +8,212 @@
 #include <cmath>
 #include <numbers>
 #include <iomanip>
+#include <stdexcept>
+#include <memory>
 
 #include "RoPE.h"
 
-std::random_device rd;
-std::mt19937 gen(rd());
-
-std::uniform_real_distribution<float> dist(0.0f, 1.0f);
+inline std::random_device rd;
+inline std::mt19937 gen(rd());
+inline std::uniform_real_distribution<float> dist(0.0f, 1.0f);
 
 struct head {
 public:
-	std::vector<std::vector<float>> Q, K, V, wQ, wK, wV;
-	std::vector<float> bQ, bK, bV;
 
-	RoPE rope;
+    std::vector<std::vector<float>> Q, K, V, wQ, wK, wV;
+    std::vector<float> bQ, bK, bV;
 
-	int heads_count, head_size, embedding_size, tokens_length;
+    std::unique_ptr<RoPE> rope = nullptr;
 
-	void create_head(int HC, int ES) {
-		if (ES % HC != 0) {
-			std::cout << "ES % HC != 0";
-			return;
-		}
+    int heads_count, head_size, embedding_size, tokens_length = 0;
 
-		heads_count = HC;
-		embedding_size = ES;
-		head_size = embedding_size / heads_count;
+    static int validate_head_size(int HC, int ES) {
+        if (HC <= 0 || ES <= 0 || ES % HC != 0) {
+            throw std::invalid_argument("Invalid head configuration.");
+        }
 
-		wQ.assign(embedding_size, std::vector<float>(head_size));
-		wK.assign(embedding_size, std::vector<float>(head_size));
-		wV.assign(embedding_size, std::vector<float>(head_size));
+        int size = ES / HC;
 
-		bQ.resize(head_size);
-		bK.resize(head_size);
-		bV.resize(head_size);
+        if (size % 2 != 0) {
+            throw std::invalid_argument("RoPE requires an even head size.");
+        }
 
-		for (int i = 0; i < embedding_size; i++) {
-			for (int j = 0; j < head_size; j++) {
-				wQ[i][j] = dist(gen) * 2.0f - 1.0f;
-				wK[i][j] = dist(gen) * 2.0f - 1.0f;
-				wV[i][j] = dist(gen) * 2.0f - 1.0f;
+        return size;
+    }
 
-				bQ[j] = dist(gen) * 2.0f - 1.0f;
-				bK[j] = dist(gen) * 2.0f - 1.0f;
-				bV[j] = dist(gen) * 2.0f - 1.0f;
-			}
-		}
-	}
+    head() = default;
 
-	void initiate_QKV(std::vector<std::vector<float>>& inputs) {
-		int tokens_len = inputs.size();
+    head(int HC, int ES) {
+        create_head(HC, ES);
+    }
 
-		tokens_length = tokens_len;
+    void create_head(int HC, int ES) {
 
-		Q.assign(tokens_length, std::vector<float>(head_size));
-		K.assign(tokens_length, std::vector<float>(head_size));
-		V.assign(tokens_length, std::vector<float>(head_size));
+        if (HC <= 0 || ES <= 0 || ES % HC != 0) {
+            throw std::invalid_argument("Invalid head configuration.");
+        }
 
-		for (int i = 0; i < tokens_len; i++) {
-			for (int j = 0; j < head_size; j++) {
-				float Qsum = bQ[j];
-				float Ksum = bK[j];
-				float Vsum = bV[j];
+        heads_count = HC;
+        embedding_size = ES;
+        head_size = embedding_size / heads_count;
 
-				for (int k = 0; k < embedding_size; k++) {
-					Qsum += inputs[i][k] * wQ[k][j];
-					Ksum += inputs[i][k] * wK[k][j];
-					Vsum += inputs[i][k] * wV[k][j];
-				}
+        if (head_size % 2 != 0) {
+            throw std::invalid_argument("RoPE requires an even head size.");
+        }
 
-				Q[i][j] = Qsum;
-				K[i][j] = Ksum;
-				V[i][j] = Vsum;
-			}
-		}
+        rope = std::make_unique<RoPE>(head_size);
 
-		rope.head_size = head_size;
+        wQ.assign(embedding_size, std::vector<float>(head_size));
+        wK.assign(embedding_size, std::vector<float>(head_size));
+        wV.assign(embedding_size, std::vector<float>(head_size));
 
-		Q = rope.apply(Q);
-		K = rope.apply(K);
-	}
+        bQ.resize(head_size);
+        bK.resize(head_size);
+        bV.resize(head_size);
 
-	std::vector<std::vector<float>> get_attention() {
-		std::vector<std::vector<float>> TK(
-			head_size,
-			std::vector<float>(tokens_length, 0.0f)
-		);
+        for (int i = 0; i < embedding_size; i++) {
+            for (int j = 0; j < head_size; j++) {
 
-		// transposing k
-		for (int i = 0; i < tokens_length; i++) {
-			for (int j = 0; j < head_size; j++) {
-				TK[j][i] = K[i][j];
-			}
-		}
+                wQ[i][j] = dist(gen) * 2.0f - 1.0f;
+                wK[i][j] = dist(gen) * 2.0f - 1.0f;
+                wV[i][j] = dist(gen) * 2.0f - 1.0f;
 
-		std::vector<std::vector<float>> scores(
-			tokens_length,
-			std::vector<float>(tokens_length, 0.0f)
-		);
+                bQ[j] = dist(gen) * 2.0f - 1.0f;
+                bK[j] = dist(gen) * 2.0f - 1.0f;
+                bV[j] = dist(gen) * 2.0f - 1.0f;
+            }
+        }
+    }
 
-		// calculating scores
-		for (int i = 0; i < tokens_length; i++) {
-			for (int j = 0; j < tokens_length; j++) {
-				for (int k = 0; k < head_size; k++) {
-					scores[i][j] += Q[i][k] * TK[k][i];
-				}
+    void initiate_QKV(const std::vector<std::vector<float>>& inputs) {
 
-				scores[i][j] /= std::sqrt(head_size);
-			}
-		}
+        int tokens_len = static_cast<int>(inputs.size());
 
-		// casual mask
-		for (int i = 0; i < tokens_length; i++) {
-			for (int j = 0; j < tokens_length; j++) {
-				if (j > i) {
-					scores[i][j] = -std::numeric_limits<float>::infinity();
-				}
-			}
-		}
+        if (tokens_len == 0) {
+            throw std::invalid_argument("Input cannot be empty.");
+        }
 
-		// softmax
+        for (const auto& token : inputs) {
+            if (token.size() != static_cast<size_t>(embedding_size)) {
+                throw std::invalid_argument("Input embedding size mismatch.");
+            }
+        }
 
-		float sum;
+        tokens_length = tokens_len;
 
-		for (int i = 0; i < tokens_length; i++) {
-			sum = 0.0f;
+        Q.assign(tokens_length, std::vector<float>(head_size));
+        K.assign(tokens_length, std::vector<float>(head_size));
+        V.assign(tokens_length, std::vector<float>(head_size));
 
-			for (int j = 0; j < tokens_length; j++) {
-				scores[i][j] = std::exp(scores[i][j]);
-				sum += scores[i][j];
-			}
+        for (int i = 0; i < tokens_len; i++) {
+            for (int j = 0; j < head_size; j++) {
 
-			// normalization
-			for (int j = 0; j < tokens_length; j++) {
-				scores[i][j] /= sum;
-			}
-		}
+                float Qsum = bQ[j];
+                float Ksum = bK[j];
+                float Vsum = bV[j];
 
-		// calculating attention probabilities
-		std::vector<std::vector<float>> output(
-			tokens_length,
-			std::vector<float>(head_size, 0.0f)
-		);
+                for (int k = 0; k < embedding_size; k++) {
 
-		for (int i = 0; i < tokens_length; i++) {
-			for (int j = 0; j < tokens_length; j++) {
-				for (int k = 0; k < head_size; k++) {
-					output[i][k] += scores[i][j] * V[i][k];
-				}
-			}
-		}
+                    Qsum += inputs[i][k] * wQ[k][j];
+                    Ksum += inputs[i][k] * wK[k][j];
+                    Vsum += inputs[i][k] * wV[k][j];
+                }
 
-		return scores;
-	}
+                Q[i][j] = Qsum;
+                K[i][j] = Ksum;
+                V[i][j] = Vsum;
+            }
+        }
+
+        Q = rope->apply(Q);
+        K = rope->apply(K);
+    }
+
+    std::vector<std::vector<float>> get_attention() {
+
+        if (tokens_length == 0) {
+            throw std::runtime_error("Call initiate_QKV() first.");
+        }
+
+        // transpose k
+
+        std::vector<std::vector<float>> TK(
+            head_size,
+            std::vector<float>(tokens_length, 0.0f)
+        );
+
+        for (int i = 0; i < tokens_length; i++) {
+            for (int j = 0; j < head_size; j++) {
+                TK[j][i] = K[i][j];
+            }
+        }
+
+        // calculating scores
+
+        std::vector<std::vector<float>> scores(
+            tokens_length,
+            std::vector<float>(tokens_length, 0.0f)
+        );
+
+        for (int i = 0; i < tokens_length; i++) {
+            for (int j = 0; j < tokens_length; j++) {
+
+                for (int k = 0; k < head_size; k++) {
+                    scores[i][j] += Q[i][k] * TK[k][j];
+                }
+
+                scores[i][j] /= std::sqrt(static_cast<float>(head_size));
+            }
+        }
+
+        // Causal mask
+
+        for (int i = 0; i < tokens_length; i++) {
+            for (int j = 0; j < tokens_length; j++) {
+
+                if (j > i) {
+                    scores[i][j] = -std::numeric_limits<float>::infinity();
+                }
+            }
+        }
+
+        // Softmax (numerically stable)
+
+        for (int i = 0; i < tokens_length; i++) {
+
+            float max_score = *std::max_element(
+                scores[i].begin(),
+                scores[i].end()
+            );
+
+            float sum = 0.0f;
+
+            for (int j = 0; j < tokens_length; j++) {
+                scores[i][j] = std::exp(scores[i][j] - max_score);
+                sum += scores[i][j];
+            }
+
+            for (int j = 0; j < tokens_length; j++) {
+                scores[i][j] /= sum;
+            }
+        }
+
+        // Attention output: Softmax(QK^T) * V
+
+        std::vector<std::vector<float>> output(
+            tokens_length,
+            std::vector<float>(head_size, 0.0f)
+        );
+
+        for (int i = 0; i < tokens_length; i++) {
+            for (int j = 0; j < tokens_length; j++) {
+                for (int k = 0; k < head_size; k++) {
+
+                    output[i][k] += scores[i][j] * V[j][k];
+                }
+            }
+        }
+
+        return output;
+    }
 };

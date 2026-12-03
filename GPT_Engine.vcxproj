@@ -111,10 +111,14 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir)cpp-tiktoken</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(ProjectDir)cpp-tiktoken\build\Debug;$(ProjectDir)cpp-tiktoken\build\pcre2\Debug;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>tiktoken.lib;pcre2-8-staticd.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalOptions>/VERBOSE:LIB %(AdditionalOptions)</AdditionalOptions>
     </Link>
     <Manifest>
       <EnableSegmentHeap>true</EnableSegmentHeap>
@@ -139,8 +143,9 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="GPT_Engine.cpp" />
-    <ClCompile Include="head.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="head.h" />
+    <ClCompile Include="multi_head_self_attention.cpp" />
     <ClCompile Include="separator.h" />
   </ItemGroup>
   <ItemGroup>
