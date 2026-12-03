@@ -5,6 +5,7 @@
 
 #include "separator.h"
 #include "encoding.h"
+#include "transformer.h"
 
 int main()
 {
