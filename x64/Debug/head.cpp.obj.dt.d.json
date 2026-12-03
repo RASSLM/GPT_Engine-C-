@@ -136,6 +136,10 @@
             "d:\\program files\\vs2026\\vc\\tools\\msvc\\14.51.36231\\include\\__msvc_heap_algorithms.hpp",
             "d:\\program files\\vs2026\\vc\\tools\\msvc\\14.51.36231\\include\\__msvc_minmax.hpp",
             "d:\\program files\\vs2026\\vc\\tools\\msvc\\14.51.36231\\include\\xbit_ops.h",
+            "d:\\program files\\vs2026\\vc\\tools\\msvc\\14.51.36231\\include\\numbers",
+            "d:\\program files\\vs2026\\vc\\tools\\msvc\\14.51.36231\\include\\iomanip",
+            "d:\\program files\\vs2026\\vc\\tools\\msvc\\14.51.36231\\include\\xlocmon",
+            "d:\\program files\\vs2026\\vc\\tools\\msvc\\14.51.36231\\include\\xloctime",
             "d:\\berdy_interface\\gpt_engine\\gpt_engine\\rope.h"
         ],
         "ImportedModules": [],

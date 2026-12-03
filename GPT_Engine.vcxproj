@@ -140,7 +140,11 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="GPT_Engine.cpp" />
+    <ClCompile Include="head.cpp" />
     <ClCompile Include="separator.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="RoPE.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -21,5 +21,13 @@
     <ClCompile Include="separator.h">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="head.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="RoPE.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
