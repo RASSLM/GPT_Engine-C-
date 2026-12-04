@@ -7,16 +7,20 @@
 #include "layer_norm.h"
 #include "embedding_lookup.h"
 #include "tokenizer.h"
+#include "lm_head.h"
+#include "softmax.h"
 
 struct language_model {
 public:
 	std::vector<transformer> transformer_blocks;
 
+	lm_head lm_head;
 	tokenizer tokenizer;
 	layer_norm final_norm;
 	embedding_lookup embedding;
+	softmax softmax;
 
-	int transformers_count, embedding_size, ffn_size, heads_count;
+	int transformers_count, embedding_size, ffn_size, heads_count, vocab_size;
 
 	void create_language_model(int TC, int ES, int FFN_S, int HC) {
 		transformers_count = TC;
@@ -26,9 +30,11 @@ public:
 
 		final_norm.create_layer_norm(embedding_size);
 		tokenizer.create_tokenizer();
-
-		int vocab_size = tokenizer.get_vocabulary_size();
+		
+		vocab_size = tokenizer.get_vocabulary_size();
 		embedding.create_embedding_lookup(embedding_size, vocab_size);
+		lm_head.create_lm_head(embedding_size, heads_count, vocab_size);
+		softmax.create_softmax();
 
 		transformer_blocks.resize(transformers_count);
 
@@ -43,7 +49,13 @@ public:
 		auto current = embedding.vector_lookup_sequence(input_tokens);
 
 		for (int i = 0; i < transformers_count; i++) {
-			current = transformers.
+			current = transformer_blocks[i].get_transformer_output(current);
 		}
+
+		auto normalized_out = final_norm.normalize(current);
+
+		auto logits = lm_head.forward(normalized_out);
+
+		return softmax.forward(logits);
 	}
 };
