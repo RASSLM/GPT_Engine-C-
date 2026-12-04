@@ -1,12 +1,10 @@
-#pragma once;
+#pragma once
 
 #include <iostream>
 #include <vector>
 #include <random>
 
-inline std::random_device rd;
-inline std::mt19937 gen(rd());
-inline std::uniform_real_distribution<float> dist(0.0f, 1.0f);
+#include "Random.h"
 
 struct ouput_weights {
 public:
@@ -35,8 +33,9 @@ public:
 
 		for (int i = 0; i < tokens_len; i++) {
 			for (int j = 0; j < embedding_size; j++) {
-				for (int k = 0; k < embedding_size; k++) {
-					output[i][j] += inputs[i][j] * wO[j][k];
+				for (int k = 0; k < embedding_size; k++)
+				{ 
+					output[i][j] += inputs[i][k] * wO[k][j];
 				}
 			}
 		}

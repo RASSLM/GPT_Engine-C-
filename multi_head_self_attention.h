@@ -1,4 +1,4 @@
-#pragma once;
+#pragma once
 
 #include <iostream>
 #include <vector>
@@ -16,14 +16,12 @@ public:
 
 	int embedding_size, heads_count, tokens_len;
 
-	void create_attention(int ES, int HC) {
+	void create_multi_head_self_attention(int ES, int HC) {
 		embedding_size = ES;
 		heads_count = HC;
 
 		for (int i = 0; i < heads_count; i++) {
-			head head;
-			head.create_head(heads_count, embedding_size);
-			heads.push_back(head);
+			heads.emplace_back(heads_count, embedding_size);   // uses head(int HC, int ES)
 		}
 
 		wO.create_output_weights(embedding_size);
@@ -38,7 +36,7 @@ public:
 	}
 
 	void generate_concat_matrix() {
-		concat_matrix.assign(heads_count, std::vector<float>(embedding_size, 0.0f));
+		concat_matrix.assign(tokens_len, std::vector<float>(embedding_size, 0.0f));
 
 		for (int i = 0; i < heads_count; i++) {
 			for (int j = 0; j < tokens_len; j++) {

@@ -1,4 +1,4 @@
-#pragma once;
+#pragma once
 
 #include <iostream>
 #include <vector>
@@ -22,7 +22,7 @@ public:
 		ffn_size = FFN_S;
 		heads_count = HC;
 
-		self_attention.create_attention(embedding_size, heads_count);
+		self_attention.create_multi_head_self_attention(embedding_size, heads_count);
 
 		norm1.create_layer_norm(embedding_size);
 		norm2.create_layer_norm(embedding_size);
@@ -58,23 +58,15 @@ public:
 	std::vector<std::vector<float>> get_transformer_output(
 		std::vector<std::vector<float>>& inputs
 	) {
-		tokens_len = static_cast<int>(inputs.size());
+		tokens_len = (int)inputs.size();
 
-		std::vector<std::vector<float>> normalized1 
-			= norm1.normalize(inputs);
+		auto normalized1 = norm1.normalize(inputs);
+		auto attn = self_attention.forward(normalized1);  
+		auto x = residual_connection(inputs, attn);    
 
-		std::vector<std::vector<float>> self_attention_output 
-			= self_attention.forward(inputs);
+		auto normalized2 = norm2.normalize(x);
+		auto ffn_out = ffn.forward(normalized2);
 
-		std::vector<std::vector<float>> residual_connection_output
-			= residual_connection(inputs, self_attention_output);
-
-		std::vector<std::vector<float>> normalized2
-			= norm2.normalize(residual_connection_output);
-
-		std::vector<std::vector<float>> ffn_output 
-			= ffn.forward(normalized2);
-
-		return residual_connection(ffn_output, self_attention_output);
+		return residual_connection(x, ffn_out);                  
 	}
 };

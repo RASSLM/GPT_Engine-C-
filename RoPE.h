@@ -19,7 +19,7 @@ struct RoPE {
         const std::vector<std::vector<float>>& matrix
     ) {
 
-        int tokens_len = matrix.size();
+        int tokens_len = static_cast<int>(matrix.size());
 
         if (tokens_len > 0 && matrix[0].size() != head_size)
             throw std::invalid_argument("RoPE head size mismatch.");

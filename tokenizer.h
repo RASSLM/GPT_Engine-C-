@@ -1,19 +1,23 @@
 #pragma once
 
 #include <iostream>
+#include <memory>
+#include <string>
 #include <vector>
 
 #include "encoding.h"
-
-auto encoder = GptEncoding::get_encoding(
-	LanguageModel::CL100K_BASE
-);
 
 const int VOCABULAR_SIZE = 100277;
 
 struct tokenizer {
 public:
-	std::vector<int> encode(std::string text) {
+	std::shared_ptr<GptEncoding> encoder;
+
+	void create_tokenizer() {
+		encoder = GptEncoding::get_encoding(LanguageModel::CL100K_BASE);
+	}
+
+	std::vector<int> encode(const std::string& text) {
 		return encoder->encode(text);
 	}
 

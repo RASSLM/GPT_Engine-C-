@@ -1,4 +1,4 @@
-#pragma once;
+#pragma once
 
 #include <iostream>
 #include <vector>
@@ -60,8 +60,9 @@ public:
 				normalized = inputs[i][j] - mean / std::sqrt((variance + epsilon));
 			}
 
+			float inv_std = 1.0f / std::sqrt(variance + epsilon);
 			for (int j = 0; j < embedding_size; j++) {
-				output[i][j] = gamma[j] * normalized + beta[j];
+				output[i][j] = gamma[j] * (inputs[i][j] - mean) * inv_std + beta[j];
 			}
 		}
 
