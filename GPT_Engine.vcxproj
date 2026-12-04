@@ -143,13 +143,22 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="ffn.h" />
+    <ClCompile Include="layer_norm.h" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="head.h" />
-    <ClCompile Include="multi_head_self_attention.cpp" />
+    <ClCompile Include="multi_head_self_attention.h" />
+    <ClCompile Include="output_weights.h" />
     <ClCompile Include="separator.h" />
+    <ClCompile Include="tokenizer.h" />
+    <ClCompile Include="transformer.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="embedding_lookup.h" />
     <ClInclude Include="RoPE.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include=".gitignore" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -27,7 +27,22 @@
     <ClCompile Include="head.h">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="multi_head_self_attention.cpp">
+    <ClCompile Include="multi_head_self_attention.h">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="output_weights.h">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="transformer.h">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ffn.h">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="layer_norm.h">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="tokenizer.h">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -35,5 +50,11 @@
     <ClInclude Include="RoPE.h">
       <Filter>Source Files</Filter>
     </ClInclude>
+    <ClInclude Include="embedding_lookup.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include=".gitignore" />
   </ItemGroup>
 </Project>
